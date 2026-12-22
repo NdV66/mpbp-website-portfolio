@@ -1,0 +1,33 @@
+---
+// Translates the section copy and hands it to the presentational <Areas>.
+import { getTranslator, resolveLocale } from '../../i18n';
+import { Areas } from './Areas';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+---
+
+<Areas
+  eyebrow={t('areas.eyebrow')}
+  title={t('areas.title')}
+  lead={t('areas.lead')}
+  countiesLabel={t('areas.countiesLabel')}
+  counties={[
+    t('areas.counties.berkshire'),
+    t('areas.counties.oxfordshire'),
+    t('areas.counties.hampshire'),
+    t('areas.counties.buckinghamshire'),
+  ]}
+  map={{
+    label: t('areas.mapLabel'),
+    names: {
+      oxfordshire: t('areas.counties.oxfordshire'),
+      berkshire: t('areas.counties.berkshire'),
+      hampshire: t('areas.counties.hampshire'),
+      buckinghamshire: t('areas.counties.buckinghamshire'),
+    },
+    places: {
+      base: t('areas.places.base'),
+      oxford: t('areas.places.oxford'),
+    },
+  }}
+/>

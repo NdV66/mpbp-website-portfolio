@@ -1,0 +1,91 @@
+.button {
+  display: inline-flex;
+  gap: var(--space-2-5);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-6-5);
+  border: 0 solid transparent;
+  border-radius: var(--radius-sm);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.fullWidth {
+  inline-size: 100%;
+}
+
+.icon {
+  /* Keeps the icon from shrinking when the label wraps. */
+  flex-shrink: 0;
+}
+
+/* Variants (Figma: Type=Primary | Accent | Secondary | Light | WhatsApp) */
+.primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-dark);
+}
+
+.accent {
+  background-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.secondary {
+  border-width: 1.5px;
+  border-color: var(--color-ink);
+  background-color: transparent;
+  color: var(--color-ink);
+}
+
+.light {
+  background-color: var(--color-cream);
+  color: var(--color-primary);
+}
+
+.whatsapp {
+  border-width: 1.5px;
+  border-color: var(--color-line);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.whatsapp .icon {
+  color: var(--color-whatsapp);
+}
+
+/* Hover only where a real pointer exists, so touch screens do not get sticky hover. */
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+  }
+
+  .accent:hover:not(:disabled) {
+    background-color: var(--color-accent-dark);
+  }
+
+  .secondary:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    color: var(--color-on-dark);
+  }
+
+  .light:hover:not(:disabled) {
+    background-color: var(--color-stone);
+  }
+
+  .whatsapp:hover:not(:disabled) {
+    border-color: var(--color-whatsapp);
+    background-color: var(--color-cream);
+  }
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

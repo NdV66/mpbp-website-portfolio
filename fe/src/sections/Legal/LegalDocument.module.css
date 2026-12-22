@@ -1,0 +1,83 @@
+/* A narrow reading column on white (so the cream note stands out), with the usual padding. */
+.page {
+  padding-block: var(--space-6) var(--section-padding-y);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: flex-start;
+  max-inline-size: 48rem;
+}
+
+.back {
+  align-self: flex-start;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-ink);
+  font: var(--text-h2-font);
+  letter-spacing: var(--text-h2-letter-spacing);
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-body-l-font);
+  letter-spacing: var(--text-body-l-letter-spacing);
+}
+
+.updated {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.heading {
+  margin: 0;
+  font: var(--text-h3-font);
+  letter-spacing: var(--text-h3-letter-spacing);
+}
+
+.body,
+.questions {
+  margin: 0;
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+.questions {
+  color: var(--color-muted);
+}
+
+/* Bullet points keep the body text size and sit inside the reading column. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+.link {
+  align-self: flex-start;
+}

@@ -1,0 +1,40 @@
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Figma: 36px between desktop links. */
+.row {
+  flex-direction: row;
+  gap: calc(var(--space-6) + var(--space-1));
+}
+
+.column {
+  flex-direction: column;
+}
+
+.link {
+  color: var(--color-ink);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Mobile menu: full-width rows with a comfortable 44px touch target. */
+.column .link {
+  display: block;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-line);
+  font: var(--text-body-font);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--text-body-letter-spacing);
+}

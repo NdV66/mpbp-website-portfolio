@@ -1,0 +1,31 @@
+.section {
+  padding-block: var(--section-padding-y);
+}
+
+.cream {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.stone {
+  background-color: var(--color-stone);
+  color: var(--color-ink);
+}
+
+.paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.dark {
+  --focus-ring-color: var(--color-on-dark);
+  --section-eyebrow-color: var(--color-accent-light);
+  --section-muted-color: var(--color-on-dark-muted);
+
+  background-color: var(--color-primary);
+  color: var(--color-on-dark);
+}
+
+.dark :is(h1, h2, h3) {
+  color: var(--color-on-dark);
+}

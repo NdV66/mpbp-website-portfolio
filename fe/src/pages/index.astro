@@ -1,0 +1,33 @@
+---
+import { getTranslator, resolveLocale } from '../i18n';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AreasSection from '../sections/Areas/AreasSection.astro';
+import BeforeAfterSection from '../sections/BeforeAfter/BeforeAfterSection.astro';
+import ContactSection from '../sections/Contact/ContactSection.astro';
+import HeroSection from '../sections/Hero/HeroSection.astro';
+import HowWeWorkSection from '../sections/HowWeWork/HowWeWorkSection.astro';
+import OtherServicesSection from '../sections/OtherServices/OtherServicesSection.astro';
+import ProjectsSection from '../sections/Projects/ProjectsSection.astro';
+import ReviewsSection from '../sections/Reviews/ReviewsSection.astro';
+import BusinessJsonLd from '../sections/Seo/BusinessJsonLd.astro';
+import TrustBarSection from '../sections/TrustBar/TrustBarSection.astro';
+import VisitWorkshopSection from '../sections/VisitWorkshop/VisitWorkshopSection.astro';
+import WindowsDoorsSection from '../sections/WindowsDoors/WindowsDoorsSection.astro';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+---
+
+<SiteLayout title={t('meta.homeTitle')} description={t('meta.homeDescription')}>
+  <BusinessJsonLd slot="head" />
+  <HeroSection />
+  <TrustBarSection />
+  <WindowsDoorsSection />
+  <OtherServicesSection />
+  <HowWeWorkSection />
+  <VisitWorkshopSection />
+  <ProjectsSection />
+  <BeforeAfterSection />
+  <ReviewsSection />
+  <AreasSection />
+  <ContactSection />
+</SiteLayout>

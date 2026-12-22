@@ -1,0 +1,11 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+ul.stack,
+ol.stack {
+  padding: 0;
+  list-style: none;
+}

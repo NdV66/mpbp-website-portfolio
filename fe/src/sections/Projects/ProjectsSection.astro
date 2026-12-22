@@ -1,0 +1,99 @@
+---
+// Translates the section copy and project list and hands them to the interactive <Projects>.
+import windowSeat from '../../assets/photos/project-bay-window-seat.jpg';
+import navyDoor from '../../assets/photos/project-navy-front-door.jpg';
+import curvedStair from '../../assets/photos/project-curved-staircase.jpg';
+import dormer from '../../assets/photos/project-dormer-window.jpg';
+import libraryWall from '../../assets/photos/project-library-wall.jpg';
+import timberDoor from '../../assets/photos/project-timber-front-door.jpg';
+import stairAbove from '../../assets/photos/project-staircase-from-above.jpg';
+import canopy from '../../assets/photos/project-glazed-canopy.jpg';
+import gardenDoors from '../../assets/photos/project-garden-doors-inside.jpg';
+import stainedGlassDoor from '../../assets/photos/project-stained-glass-sidelights.jpg';
+import hallStair from '../../assets/photos/project-hallway-staircase.jpg';
+import porch from '../../assets/photos/project-brick-house-porch.jpg';
+import bathroomWindow from '../../assets/photos/project-bathroom-window.jpg';
+import greenEntrance from '../../assets/photos/project-green-entrance.jpg';
+import newStair from '../../assets/photos/project-new-staircase.jpg';
+import balcony from '../../assets/photos/project-house-balcony.jpg';
+import sashWindow from '../../assets/photos/project-sash-window.jpg';
+import darkGreenDoor from '../../assets/photos/project-dark-green-door.jpg';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { getImage } from 'astro:assets';
+import { responsivePhoto } from '../responsivePhoto';
+import { Projects } from './Projects';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+
+const filters = [
+  { value: 'all', label: t('projects.filters.all') },
+  { value: 'windows', label: t('projects.filters.windows') },
+  { value: 'doors', label: t('projects.filters.doors') },
+  { value: 'stairs', label: t('projects.filters.stairs') },
+  { value: 'other', label: t('projects.filters.misc') },
+];
+
+// Order is the order on the page. `category` is the filter a project belongs to.
+const projects = [
+  { key: 'windowSeat', category: 'windows', source: windowSeat, position: 'center 40%' },
+  { key: 'navyDoor', category: 'doors', source: navyDoor, position: 'center 55%' },
+  { key: 'curvedStair', category: 'stairs', source: curvedStair, position: 'center 60%' },
+  { key: 'dormer', category: 'windows', source: dormer, position: 'center 60%' },
+  { key: 'libraryWall', category: 'other', source: libraryWall, position: 'center' },
+  { key: 'timberDoor', category: 'doors', source: timberDoor, position: 'center 25%' },
+  { key: 'stairAbove', category: 'stairs', source: stairAbove, position: 'center' },
+  { key: 'canopy', category: 'other', source: canopy, position: 'center' },
+  { key: 'gardenDoors', category: 'windows', source: gardenDoors, position: 'center' },
+  { key: 'stainedGlassDoor', category: 'doors', source: stainedGlassDoor, position: 'center 40%' },
+  { key: 'hallStair', category: 'stairs', source: hallStair, position: 'center 55%' },
+  { key: 'porch', category: 'other', source: porch, position: 'center 45%' },
+  { key: 'bathroomWindow', category: 'windows', source: bathroomWindow, position: 'center 40%' },
+  { key: 'greenEntrance', category: 'doors', source: greenEntrance, position: 'center 45%' },
+  { key: 'newStair', category: 'stairs', source: newStair, position: 'center 40%' },
+  { key: 'balcony', category: 'other', source: balcony, position: 'center' },
+  { key: 'sashWindow', category: 'windows', source: sashWindow, position: 'center 55%' },
+  { key: 'darkGreenDoor', category: 'doors', source: darkGreenDoor, position: 'center' },
+] as const;
+
+const items = await Promise.all(
+  projects.map(async ({ key, category, source, position }) => ({
+    id: key,
+    category,
+    title: t(`projects.items.${key}.title`),
+    meta: t(`projects.items.${key}.type`),
+    photoCaption: t(`projects.items.${key}.title`),
+    image: await responsivePhoto(source, {
+      alt: t(`projects.items.${key}.photoAlt`),
+      widths: [400, 640, 899, 1200],
+      // A landscape photo is cropped at the sides, so it must be wider than its frame.
+      sizes:
+        source.width > source.height
+          ? '(min-width: 64rem) 36rem, (min-width: 48rem) 75vw, 150vw'
+          : '(min-width: 64rem) 24rem, (min-width: 48rem) 50vw, 100vw',
+      position,
+    }),
+    // Shown in the lightbox, so it is only requested when a visitor opens a photo.
+    full: (
+      await getImage({
+        src: source,
+        width: Math.min(source.width, 1600),
+        format: 'webp',
+        quality: 75,
+      })
+    ).src,
+  })),
+);
+---
+
+<Projects
+  client:visible
+  locale={locale}
+  eyebrow={t('projects.eyebrow')}
+  title={t('projects.title')}
+  lead={t('projects.lead')}
+  filterLabel={t('projects.filterLabel')}
+  filters={filters}
+  items={items}
+  showMoreLabel={t('projects.showMore')}
+/>

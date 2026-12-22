@@ -1,0 +1,31 @@
+---
+// Structured data about the business, for the head of the home page.
+import { contact } from '../../config/contact';
+import { postalAddresses } from '../../config/locations';
+import { brandImages, DEFAULT_SITE_URL } from '../../config/site';
+import { getLocalizedPath, getTranslator, resolveLocale } from '../../i18n';
+import { localBusinessJsonLd, serializeJsonLd } from '../../lib/seo/seo';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+const site = Astro.site ?? new URL(DEFAULT_SITE_URL);
+
+const data = localBusinessJsonLd({
+  name: t('site.name'),
+  description: t('meta.homeDescription'),
+  url: new URL(getLocalizedPath(locale), site).href,
+  image: new URL(brandImages.share.path, site).href,
+  email: contact.email,
+  phoneHref: contact.phoneHref,
+  profiles: [contact.facebookHref, contact.instagramHref],
+  addresses: [postalAddresses.showroom, postalAddresses.workshop, postalAddresses.workshopSecond],
+  areasServed: [
+    t('areas.counties.berkshire'),
+    t('areas.counties.oxfordshire'),
+    t('areas.counties.hampshire'),
+    t('areas.counties.buckinghamshire'),
+  ],
+});
+---
+
+<script is:inline type="application/ld+json" set:html={serializeJsonLd(data)} />

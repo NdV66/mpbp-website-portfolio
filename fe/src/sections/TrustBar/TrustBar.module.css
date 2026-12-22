@@ -1,0 +1,42 @@
+/*
+ * Phones: one item per row (14px apart). Tablets: items fill a grid. From 80rem: one row,
+ * spread across the 1200px column like the design.
+ */
+.bar {
+  padding-block: calc(var(--space-5) + var(--space-1));
+  background-color: var(--color-stone);
+  color: var(--color-ink);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 48rem) {
+  .list {
+    grid-template-columns: repeat(auto-fit, minmax(17.75rem, 1fr));
+    gap: var(--space-4) var(--space-5);
+  }
+}
+
+@media (width >= 80rem) {
+  .bar {
+    padding-block: calc(var(--space-5) + var(--space-1-5));
+  }
+
+  .list {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.note {
+  margin: var(--space-4) 0 0;
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}

@@ -1,0 +1,22 @@
+{
+  "limits": {
+    "maxFiles": 5,
+    "maxFileSizeMb": 2,
+    "maxTotalSizeMb": 5
+  },
+  "services": {
+    "windows": "Windows",
+    "doors": "Doors",
+    "staircases": "Staircases",
+    "furniture": "Wardrobes & furniture",
+    "porches": "Porches & conservatories",
+    "restoration": "Restoration",
+    "roofs": "Roofs & chimneys",
+    "misc": "Something else"
+  },
+  "acknowledgement": {
+    "fromName": "MPBP Group Ltd",
+    "subject": "We have received your enquiry",
+    "text": "Hello,\n\nThank you for contacting MPBP Group Ltd. We have received your enquiry and will be in touch within 1 working day to arrange your free visit.\n\nIf it is urgent, call us on 07700 900456 or message us on WhatsApp on 07700 900123. You can also reply to this e-mail to add anything.\n\nKind regards,\nMPBP Group Ltd"
+  }
+}

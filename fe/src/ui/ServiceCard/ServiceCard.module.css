@@ -1,0 +1,35 @@
+.card {
+  display: flex;
+  flex-direction: column;
+
+  /* Figma: 6px gap, 10px spacer, 6px gap between photo and title. */
+  gap: calc(var(--space-4) + var(--space-1-5));
+  min-inline-size: 0;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+/* Fixed 240px photo whatever the card width (Figma: 232, 221 and 240px wide cards). */
+.photo {
+  block-size: 15rem;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.title {
+  margin: 0;
+  color: inherit;
+  font: var(--text-title-sans-font);
+  letter-spacing: var(--text-title-sans-letter-spacing);
+}
+
+.description {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}

@@ -1,0 +1,33 @@
+{
+  "name": "mpbp-website",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm --prefix fe run dev",
+    "build": "npm --prefix fe run build && npm --prefix be run build",
+    "preview": "npm --prefix fe run preview",
+    "typecheck": "npm --prefix fe run typecheck && npm --prefix be run typecheck",
+    "test": "npm --prefix fe run test && npm --prefix be run test",
+    "e2e": "npm --prefix fe run e2e",
+    "e2e:safari": "npm --prefix fe run e2e:safari",
+    "lint": "npm --prefix fe run lint && npm --prefix be run lint",
+    "lint:fix": "npm --prefix fe run lint:fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "storybook": "npm --prefix fe run storybook",
+    "build-storybook": "npm --prefix fe run build-storybook",
+    "dev:api": "npm --prefix be run dev"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

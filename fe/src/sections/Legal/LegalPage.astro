@@ -1,0 +1,57 @@
+---
+// A whole legal page: the site frame and the document.
+import { readMeasurementId } from '../../config/analytics';
+import { contact } from '../../config/contact';
+import { cookieSettingsAnchor } from '../../config/routes';
+import { getLocalizedPath, getTranslator, resolveLocale } from '../../i18n';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ConsentSettingsSection from '../Consent/ConsentSettingsSection.astro';
+import { legalSections, type LegalKind } from './documents';
+import { LegalDocument } from './LegalDocument';
+
+interface Props {
+  kind: LegalKind;
+}
+
+const { kind } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+
+const page = {
+  privacy: {
+    title: t('legal.privacy.title'),
+    lead: t('legal.privacy.lead'),
+    updated: t('legal.privacy.updated'),
+  },
+  cookies: {
+    title: t('legal.cookies.title'),
+    lead: t('legal.cookies.lead'),
+    updated: t('legal.cookies.updated'),
+  },
+  terms: {
+    title: t('legal.terms.title'),
+    lead: t('legal.terms.lead'),
+    updated: t('legal.terms.updated'),
+  },
+}[kind];
+
+const analyticsOn = Boolean(readMeasurementId(process.env));
+const sections = legalSections(kind, t, locale, analyticsOn);
+---
+
+<SiteLayout
+  title={t('legal.metaTitle', { title: page.title, site: t('site.name') })}
+  description={page.lead}
+>
+  <LegalDocument
+    title={page.title}
+    lead={page.lead}
+    updated={page.updated}
+    sections={sections}
+    extraSectionId={cookieSettingsAnchor}
+    questions={t('legal.questions', { email: contact.email })}
+    backLink={{ label: t('legal.backHome'), href: getLocalizedPath(locale, '/') }}
+  >
+    <ConsentSettingsSection slot="extra" />
+  </LegalDocument>
+</SiteLayout>

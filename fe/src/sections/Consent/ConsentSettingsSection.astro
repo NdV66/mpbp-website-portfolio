@@ -1,0 +1,24 @@
+---
+// The controls of the cookie settings section. Nothing is rendered without a measurement ID.
+import { readMeasurementId } from '../../config/analytics';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { ConsentSettings } from './ConsentSettings';
+
+const measurementId = readMeasurementId(process.env);
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+---
+
+{measurementId && (
+  <ConsentSettings
+    client:load
+    measurementId={measurementId}
+    label={t('consent.settings.label')}
+    status={{
+      granted: t('consent.settings.status.granted'),
+      denied: t('consent.settings.status.denied'),
+      unset: t('consent.settings.status.unset'),
+    }}
+    acceptLabel={t('consent.accept')}
+    rejectLabel={t('consent.reject')}
+  />
+)}

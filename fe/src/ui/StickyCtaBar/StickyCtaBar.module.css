@@ -1,0 +1,61 @@
+.bar {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--z-cta-bar);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2-5);
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-sticky-bar);
+}
+
+/* 52px square touch target around the 22px icon (Figma 27:497, 27:501). */
+.iconLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.iconLink:hover {
+  border-color: var(--color-muted);
+}
+
+.whatsapp {
+  color: var(--color-whatsapp);
+}
+
+.cta {
+  /* Takes its own row when a large text size leaves no room beside the icons. */
+  flex: 1 1 8rem;
+  align-self: stretch;
+  min-inline-size: 0;
+  max-inline-size: 26rem;
+  padding-inline: var(--space-4);
+
+  /* One line at normal sizes; wraps rather than leaving the screen at a large text size. */
+  text-align: center;
+}
+
+@media (width >= 80rem) {
+  .bar {
+    display: none;
+  }
+}
+
+/* A phone on its side: the sticky header plus this bar would cover about 40% of the screen. */
+@media (orientation: landscape) and (height < 32rem) {
+  .bar {
+    display: none;
+  }
+}

@@ -1,0 +1,133 @@
+---
+// Translates the copy, sizes the photos and hands them to the interactive <BeforeAfterGallery>.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import bayAfter from '../../assets/photos/before-after-bay-after.jpg';
+import bayAfterSide from '../../assets/photos/before-after-bay-after-side.jpg';
+import bayBefore from '../../assets/photos/before-after-bay-before.jpg';
+import bayBeforeRot from '../../assets/photos/before-after-bay-before-rot.jpg';
+import bayDuring from '../../assets/photos/before-after-bay-during.jpg';
+import bayDuringPrimer from '../../assets/photos/before-after-bay-during-primer.jpg';
+import doorAfter from '../../assets/photos/before-after-door-after.jpg';
+import doorAfterClose from '../../assets/photos/before-after-door-after-close.jpg';
+import doorAfterStreet from '../../assets/photos/before-after-door-after-street.jpg';
+import doorBefore from '../../assets/photos/before-after-door-before.jpg';
+import doorBeforeClose from '../../assets/photos/before-after-door-before-close.jpg';
+import dormerAfter from '../../assets/photos/before-after-dormer-after.jpg';
+import dormerAfterWide from '../../assets/photos/before-after-dormer-after-wide.jpg';
+import dormerBefore from '../../assets/photos/before-after-dormer-before.jpg';
+import dormerBeforeGlass from '../../assets/photos/before-after-dormer-before-glass.jpg';
+import dormerDuringFrame from '../../assets/photos/before-after-dormer-during-frame.jpg';
+import dormerDuringSill from '../../assets/photos/before-after-dormer-during-sill.jpg';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { responsivePhoto } from '../responsivePhoto';
+import { BeforeAfterGallery } from './BeforeAfter';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+
+type Stage = 'before' | 'during' | 'after';
+
+interface Shot {
+  stage: Stage;
+  source: ImageMetadata;
+  alt: string;
+}
+
+// `before` and `after` are the pair shown on the page; `shots` is the full-screen order.
+const jobs = [
+  {
+    key: 'door',
+    before: { source: doorBefore, alt: t('beforeAfter.items.door.alt.before') },
+    after: { source: doorAfter, alt: t('beforeAfter.items.door.alt.after') },
+    shots: [
+      { stage: 'before', source: doorBefore, alt: t('beforeAfter.items.door.alt.before') },
+      {
+        stage: 'before',
+        source: doorBeforeClose,
+        alt: t('beforeAfter.items.door.alt.beforeClose'),
+      },
+      { stage: 'after', source: doorAfter, alt: t('beforeAfter.items.door.alt.after') },
+      { stage: 'after', source: doorAfterClose, alt: t('beforeAfter.items.door.alt.afterClose') },
+      { stage: 'after', source: doorAfterStreet, alt: t('beforeAfter.items.door.alt.afterStreet') },
+    ],
+  },
+  {
+    key: 'bayWindow',
+    before: { source: bayBefore, alt: t('beforeAfter.items.bayWindow.alt.before') },
+    after: { source: bayAfter, alt: t('beforeAfter.items.bayWindow.alt.after') },
+    shots: [
+      { stage: 'before', source: bayBefore, alt: t('beforeAfter.items.bayWindow.alt.before') },
+      { stage: 'before', source: bayBeforeRot, alt: t('beforeAfter.items.bayWindow.alt.rot') },
+      {
+        stage: 'during',
+        source: bayDuringPrimer,
+        alt: t('beforeAfter.items.bayWindow.alt.primer'),
+      },
+      { stage: 'during', source: bayDuring, alt: t('beforeAfter.items.bayWindow.alt.during') },
+      { stage: 'after', source: bayAfter, alt: t('beforeAfter.items.bayWindow.alt.after') },
+      { stage: 'after', source: bayAfterSide, alt: t('beforeAfter.items.bayWindow.alt.afterSide') },
+    ],
+  },
+  {
+    key: 'dormer',
+    before: { source: dormerBefore, alt: t('beforeAfter.items.dormer.alt.before') },
+    after: { source: dormerAfter, alt: t('beforeAfter.items.dormer.alt.after') },
+    shots: [
+      { stage: 'before', source: dormerBefore, alt: t('beforeAfter.items.dormer.alt.before') },
+      { stage: 'before', source: dormerBeforeGlass, alt: t('beforeAfter.items.dormer.alt.glass') },
+      { stage: 'during', source: dormerDuringSill, alt: t('beforeAfter.items.dormer.alt.sill') },
+      { stage: 'during', source: dormerDuringFrame, alt: t('beforeAfter.items.dormer.alt.frame') },
+      { stage: 'after', source: dormerAfter, alt: t('beforeAfter.items.dormer.alt.after') },
+      { stage: 'after', source: dormerAfterWide, alt: t('beforeAfter.items.dormer.alt.afterWide') },
+    ],
+  },
+] as const;
+
+const card = (source: ImageMetadata, alt: string) =>
+  responsivePhoto(source, {
+    alt,
+    widths: [240, 400, 640, 900, 1200],
+    sizes: '(min-width: 80rem) 37rem, 50vw',
+  });
+
+// Full-size files are only requested when a visitor opens a job.
+const picture = async ({ stage, source, alt }: Shot, title: string) => ({
+  src: (
+    await getImage({
+      src: source,
+      width: Math.min(source.width, 1600),
+      format: 'webp',
+      quality: 75,
+    })
+  ).src,
+  alt,
+  caption: t(`beforeAfter.caption.${stage}`, { title }),
+});
+
+const stories = await Promise.all(
+  jobs.map(async ({ key, before, after, shots }) => {
+    const title = t(`beforeAfter.items.${key}.title`);
+    return {
+      id: key,
+      title,
+      description: t(`beforeAfter.items.${key}.description`),
+      before: await card(before.source, before.alt),
+      after: await card(after.source, after.alt),
+      enlargeLabel: t('beforeAfter.enlarge', { title }),
+      pictures: await Promise.all(shots.map((shot) => picture(shot, title))),
+    };
+  }),
+);
+---
+
+<BeforeAfterGallery
+  client:visible
+  locale={locale}
+  eyebrow={t('beforeAfter.eyebrow')}
+  title={t('beforeAfter.title')}
+  lead={t('beforeAfter.lead')}
+  beforeLabel={t('beforeAfter.before')}
+  afterLabel={t('beforeAfter.after')}
+  stories={stories}
+/>

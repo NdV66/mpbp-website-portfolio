@@ -1,0 +1,46 @@
+/* Shared look of text-like controls (Input, Select, Textarea). Figma "Input" 25:257. */
+.control {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 3.125rem;
+  margin: 0;
+  padding: 0 var(--space-3-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.control::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Navy focus ring: the global brick ring reads like the error state on a field. */
+.control:focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--color-muted);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+/* Desktop: 52px tall, 16px side padding (Figma 25:257); phones: 50px and 14px (27:410). */
+@media (width >= 48rem) {
+  .control {
+    min-block-size: 3.25rem;
+    padding-inline: var(--space-4);
+  }
+}

@@ -1,0 +1,37 @@
+/* Mobile: 16px sides, 12px top and bottom, 10px gap. Figma 26:368. */
+.note {
+  display: flex;
+  gap: var(--space-2-5);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-cream);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-block-start: 0.2rem;
+  color: var(--color-accent);
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+/* Desktop: 20px sides, 14px top and bottom, 12px gap, centred icon. Figma 24:128. */
+@media (width >= 48rem) {
+  .note {
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-3-5) var(--space-4-75);
+  }
+
+  .icon {
+    margin-block-start: 0;
+  }
+}

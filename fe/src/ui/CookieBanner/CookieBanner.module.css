@@ -1,0 +1,98 @@
+/*
+ * Stuck to the bottom edge, above the quick-contact bar and below the header. Phones: full width,
+ * buttons stacked (side by side once there is room). It scrolls itself if a large text size makes
+ * it taller than most of the screen.
+ */
+.banner {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-consent);
+  box-sizing: border-box;
+  max-block-size: 80dvh;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border-block-start: 1px solid var(--color-line);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-sticky-bar);
+  color: var(--color-ink);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-inline-size: 60rem;
+  margin-inline: auto;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.title {
+  margin: 0;
+  font: var(--text-h3-font);
+  letter-spacing: var(--text-h3-letter-spacing);
+}
+
+.body {
+  margin: 0;
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.action {
+  inline-size: 100%;
+}
+
+/* Tighter than a normal button, so both labels fit on one line next to the text. */
+.actions .action {
+  padding-inline: var(--space-3);
+}
+
+@media (width >= 30rem) {
+  .actions {
+    flex-direction: row;
+  }
+
+  .action {
+    flex: 1 1 0;
+  }
+}
+
+/* A card in the corner of wide screens, the buttons beside the text. */
+@media (width >= 64rem) {
+  .banner {
+    inset-inline: var(--space-4);
+    inset-block-end: var(--space-4);
+    max-inline-size: 66rem;
+    margin-inline: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
+  }
+
+  .inner {
+    flex-direction: row;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .copy {
+    flex: 1 1 0;
+  }
+
+  .actions {
+    flex: 0 0 auto;
+    inline-size: 28rem;
+  }
+}

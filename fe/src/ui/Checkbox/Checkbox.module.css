@@ -1,0 +1,81 @@
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  gap: var(--space-2-5);
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+/* The real input stays in the layout (so it can be focused and validated) but is invisible. */
+.input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.125rem;
+  border: 1.5px solid var(--color-muted);
+  border-radius: 0.25rem;
+  background-color: var(--color-paper);
+  color: var(--color-on-dark);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.tick {
+  opacity: 0;
+}
+
+.input:checked + .box {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+.input:checked + .box .tick {
+  opacity: 1;
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.input[aria-invalid='true'] + .box {
+  border-color: var(--color-error);
+}
+
+.text {
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.input:disabled + .box,
+.input:disabled ~ .text {
+  opacity: 0.6;
+}
+
+.text a {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+/* Desktop: 12px between box and text (Figma 25:288); phones: 10px (27:438). */
+@media (width >= 48rem) {
+  .checkbox {
+    gap: var(--space-3);
+  }
+}

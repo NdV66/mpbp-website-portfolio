@@ -1,0 +1,88 @@
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.dropzone {
+  position: relative;
+  display: flex;
+  gap: var(--space-2-5);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4-75) var(--space-4);
+  border: 1px dashed var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.dropzone:hover,
+.dragging {
+  background-color: var(--color-stone);
+}
+
+/* The input covers the whole zone: it receives clicks and drops, and keeps keyboard focus. */
+.input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.dropzone:has(.input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.dropzone:has(.input[aria-invalid='true']) {
+  border-color: var(--color-error);
+}
+
+.dropzone:has(.input:disabled) {
+  opacity: 0.6;
+}
+
+.icon {
+  color: var(--color-accent-text);
+}
+
+.prompt {
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+/* Desktop: 24px tall padding, 12px gap (Figma 25:284); phones: 20px and 10px (27:434). */
+@media (width >= 48rem) {
+  .dropzone {
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+  }
+}

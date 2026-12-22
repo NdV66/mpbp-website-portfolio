@@ -1,0 +1,58 @@
+---
+// Translates the section copy and hands it to the presentational <WindowsDoors>.
+import doorsPhoto from '../../assets/photos/doors-french-internal.jpg';
+import windowsPhoto from '../../assets/photos/windows-leaded-casements.jpg';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { responsivePhoto } from '../responsivePhoto';
+import { WindowsDoors } from './WindowsDoors';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+
+const frame = {
+  widths: [480, 720, 899],
+  sizes: '(min-width: 64rem) 36.5rem, calc(100vw - 2.5rem)',
+};
+const windows = await responsivePhoto(windowsPhoto, {
+  ...frame,
+  alt: t('windowsDoors.cards.windows.photoAlt'),
+  position: 'center',
+});
+const doors = await responsivePhoto(doorsPhoto, {
+  ...frame,
+  alt: t('windowsDoors.cards.doors.photoAlt'),
+  position: 'center',
+});
+---
+
+<WindowsDoors
+  eyebrow={t('windowsDoors.eyebrow')}
+  title={t('windowsDoors.title')}
+  lead={t('windowsDoors.lead')}
+  leadShort={t('windowsDoors.leadShort')}
+  cards={[
+    {
+      title: t('windowsDoors.cards.windows.title'),
+      description: t('windowsDoors.cards.windows.description'),
+      features: [
+        t('windowsDoors.cards.windows.features.madeToMeasure'),
+        t('windowsDoors.cards.windows.features.restoration'),
+        t('windowsDoors.cards.windows.features.timing'),
+      ],
+      link: { label: t('windowsDoors.cards.windows.link'), href: '#projects' },
+      photoCaption: t('windowsDoors.cards.windows.photoCaption'),
+      image: windows,
+    },
+    {
+      title: t('windowsDoors.cards.doors.title'),
+      description: t('windowsDoors.cards.doors.description'),
+      features: [
+        t('windowsDoors.cards.doors.features.choice'),
+        t('windowsDoors.cards.doors.features.renovation'),
+        t('windowsDoors.cards.doors.features.fitting'),
+      ],
+      link: { label: t('windowsDoors.cards.doors.link'), href: '#projects' },
+      photoCaption: t('windowsDoors.cards.doors.photoCaption'),
+      image: doors,
+    },
+  ]}
+/>

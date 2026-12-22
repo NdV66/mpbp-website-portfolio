@@ -1,0 +1,30 @@
+---
+// The cookie banner. Nothing at all is rendered unless a measurement ID is set, so a site without
+// analytics shows no banner and runs no script.
+import { readMeasurementId } from '../../config/analytics';
+import { routes } from '../../config/routes';
+import { getLocalizedPath, getTranslator, resolveLocale } from '../../i18n';
+import { CookieConsent } from './CookieConsent';
+
+const measurementId = readMeasurementId(process.env);
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+---
+
+{measurementId && (
+  <CookieConsent
+    client:load
+    measurementId={measurementId}
+    banner={{
+      label: t('consent.banner.label'),
+      title: t('consent.banner.title'),
+      body: t('consent.banner.body'),
+      acceptLabel: t('consent.accept'),
+      rejectLabel: t('consent.reject'),
+      policy: {
+        label: t('consent.banner.policy'),
+        href: getLocalizedPath(locale, routes.cookies),
+      },
+    }}
+  />
+)}

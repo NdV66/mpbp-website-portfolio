@@ -1,0 +1,52 @@
+/*
+ * Paper background. Cards stack until 64rem, then sit side by side, 32px apart.
+ * Figma: 32px between head and cards on mobile, 56px on desktop.
+ */
+.section {
+  padding-block: var(--section-padding-y);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+
+  /* Anchor target of the header navigation: keep the heading clear of the sticky header. */
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+/* Two lengths of the same lead: show one, hide the other from everyone (display: none). */
+.wide {
+  display: none;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (width >= 48rem) {
+  .wide {
+    display: inline;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  .inner {
+    gap: calc(var(--space-6) + var(--space-5));
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

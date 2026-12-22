@@ -1,0 +1,49 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.stars {
+  flex-shrink: 0;
+  inline-size: 12rem;
+  block-size: 2.25rem;
+}
+
+.starOn {
+  fill: var(--color-accent);
+}
+
+.starOff {
+  fill: var(--color-line);
+}
+
+.rating {
+  margin: 0;
+  font: var(--text-h3-font);
+  letter-spacing: var(--text-h3-letter-spacing);
+}
+
+.details {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.action {
+  display: flex;
+  margin-block-start: var(--space-3);
+}
+
+@media (width >= 48rem) {
+  .summary {
+    padding: var(--space-6);
+  }
+}

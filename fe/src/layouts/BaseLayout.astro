@@ -1,0 +1,83 @@
+---
+import sansFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import serifItalicFont from '@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-italic.woff2?url';
+import serifFont from '@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-normal.woff2?url';
+import { brandImages, DEFAULT_SITE_URL, openGraphLocales } from '../config/site';
+import { getLocalizedPath, getTranslator, locales, resolveLocale } from '../i18n';
+import '../styles/global.css';
+import { colors } from '../styles/tokens/colors';
+import TokensStyle from '../styles/tokens/TokensStyle.astro';
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  lang?: string;
+  /** Asks search engines to leave the page out of their results. */
+  noindex?: boolean;
+}
+
+const { title, description, lang = 'en', noindex = false } = Astro.props;
+
+// Every page shows these above the fold; without a preload they are found only after the styles.
+const preloadedFonts = [sansFont, serifFont, serifItalicFont];
+
+const locale = resolveLocale(lang);
+const t = getTranslator(locale);
+const site = Astro.site ?? new URL(DEFAULT_SITE_URL);
+const url = new URL(Astro.url.pathname, site).href;
+const shareImage = new URL(brandImages.share.path, site).href;
+// The same page in every language, for hreflang once there is more than one.
+const prefix = new RegExp(`^/(${locales.join('|')})(?=/|$)`);
+const bare = Astro.url.pathname.replace(prefix, '') || '/';
+const alternates = locales.map((code) => ({
+  code,
+  href: new URL(getLocalizedPath(code, bare), site).href,
+}));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {preloadedFonts.map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={url} />}
+    {!noindex &&
+      alternates.length > 1 &&
+      alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t('site.name')} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={openGraphLocales[locale]} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content={String(brandImages.share.width)} />
+    <meta property="og:image:height" content={String(brandImages.share.height)} />
+    <meta property="og:image:alt" content={t('meta.shareImageAlt')} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={brandImages.faviconIco} sizes="32x32" />
+    <link rel="icon" href={brandImages.faviconSvg} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={brandImages.appleTouch} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={colors.cream} />
+    <slot name="head" />
+    <TokensStyle />
+  </head>
+  <body>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+    <slot name="cta" />
+    <slot name="consent" />
+  </body>
+</html>

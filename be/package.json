@@ -1,0 +1,28 @@
+{
+  "name": "be",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/server.cjs --log-level=warning",
+    "dev": "npm run build && node --env-file-if-exists=.env dist/server.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "php:sync": "node scripts/sync-php-shared.mjs",
+    "lint": "eslint .",
+    "lint:js:fix": "eslint --fix"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

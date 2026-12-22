@@ -1,0 +1,8 @@
+---
+import { buildTokensCss } from './css';
+
+// Injects every design token as CSS custom properties. Include once in the page <head>.
+const css = buildTokensCss();
+---
+
+<style is:inline set:html={css}></style>

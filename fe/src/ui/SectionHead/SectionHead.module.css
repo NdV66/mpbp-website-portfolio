@@ -1,0 +1,60 @@
+/*
+ * Mobile: everything stacked. Wide: title on the left, lead/aside on the right, bottom aligned.
+ * Wrapping (not breakpoints) decides when they sit side by side, so it also works between
+ * the two designed frames.
+ */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--section-head-row-gap, var(--space-3)) var(--space-6);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.titleBlock {
+  display: flex;
+  flex: 1 1 24rem;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  max-inline-size: 40rem;
+
+  /* A long word at 200% text size must wrap, not push the page sideways (WCAG 1.4.10). */
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 48rem) {
+  .titleBlock {
+    gap: var(--space-4);
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--section-eyebrow-color, var(--color-accent-text));
+  font: var(--text-eyebrow-font);
+  letter-spacing: var(--text-eyebrow-letter-spacing);
+  text-transform: var(--text-eyebrow-transform);
+}
+
+.title {
+  margin: 0;
+  color: inherit;
+  font: var(--text-h2-font);
+  letter-spacing: var(--text-h2-letter-spacing);
+}
+
+.lead {
+  flex: 0 1 var(--section-lead-basis, 32.5rem);
+  margin: 0;
+  color: var(--section-muted-color, var(--color-muted));
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+.aside {
+  /* Never wider than the row: wide content (filter chips) scrolls inside itself instead. */
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

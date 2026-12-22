@@ -1,0 +1,187 @@
+.footer {
+  --focus-ring-color: var(--color-on-dark);
+
+  /* Figma: 28px between blocks on mobile, 56px on desktop. */
+  --footer-gap: calc(var(--space-5) + var(--space-1));
+
+  padding-block: var(--space-7) var(--space-6);
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-dark);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--footer-gap);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--footer-gap);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--footer-gap);
+  max-inline-size: 20rem;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-on-dark-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+/* Phones: two short columns side by side, wide ones (addresses) full width below them. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--footer-gap) var(--space-5);
+}
+
+.column {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  gap: var(--space-3);
+  order: 2;
+  min-inline-size: 0;
+}
+
+.compact {
+  grid-column: auto;
+  order: 1;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-accent-light);
+  font: var(--text-eyebrow-font);
+  letter-spacing: var(--text-eyebrow-letter-spacing);
+  text-transform: var(--text-eyebrow-transform);
+}
+
+.list,
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: var(--color-on-dark);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Divider above the legal row. */
+.legalRow {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-5);
+  padding-block-start: var(--footer-gap);
+  border-block-start: 1px solid var(--color-on-dark);
+}
+
+.legal {
+  margin: 0;
+  max-inline-size: 47.5rem;
+  color: var(--color-on-dark-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.linkList {
+  flex-flow: row wrap;
+  gap: var(--space-1) 0;
+}
+
+/* The dot is decoration: the empty alternative text hides it from screen readers. */
+.legalItem:not(:last-child)::after {
+  content: '·' / '';
+  padding-inline: var(--space-2);
+}
+
+@media (width >= 48rem) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .column,
+  .compact {
+    grid-column: auto;
+    order: 0;
+  }
+}
+
+@media (width >= 64rem) {
+  .columns {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}
+
+/* Side by side only when both the legal text and the links fit on one line each. */
+@media (width >= 80rem) {
+  .legalRow {
+    flex-direction: row;
+    gap: var(--space-6);
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (width >= 80rem) {
+  .footer {
+    --footer-gap: calc(var(--space-6) + var(--space-5));
+
+    /* Figma: 88px above the columns, 40px below the legal row. */
+    padding-block: calc(var(--space-8) + var(--space-5)) calc(var(--space-6) + var(--space-2));
+  }
+
+  .top {
+    flex-direction: row;
+    gap: var(--space-7);
+  }
+
+  .brand {
+    flex: 0 0 20rem;
+    gap: calc(var(--space-4) + var(--space-1));
+  }
+
+  .columns {
+    flex: 1;
+    gap: var(--space-7);
+  }
+}
+
+/* WCAG 2.5.8: a target of at least 24px, also where the links wrap on a narrow screen. */
+.legalLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+}

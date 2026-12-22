@@ -1,0 +1,18 @@
+---
+// Translates the trust points and hands them to the presentational <TrustBar>.
+import { getTranslator, resolveLocale } from '../../i18n';
+import { TrustBar } from './TrustBar';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+---
+
+<TrustBar
+  items={[
+    t('trust.experience'),
+    t('trust.handmade'),
+    t('trust.freeVisit'),
+    t('trust.guarantee'),
+    t('trust.insured'),
+  ]}
+  note={t('trust.guaranteeNote')}
+/>

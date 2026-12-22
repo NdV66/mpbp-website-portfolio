@@ -1,0 +1,20 @@
+---
+// Translates the section copy and hands it to the presentational <HowWeWork>.
+import { getTranslator, resolveLocale } from '../../i18n';
+import { HowWeWork } from './HowWeWork';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+---
+
+<HowWeWork
+  eyebrow={t('howWeWork.eyebrow')}
+  title={t('howWeWork.title')}
+  lead={t('howWeWork.lead')}
+  steps={[
+    { title: t('howWeWork.steps.visit.title'), body: t('howWeWork.steps.visit.body') },
+    { title: t('howWeWork.steps.workshop.title'), body: t('howWeWork.steps.workshop.body') },
+    { title: t('howWeWork.steps.fitting.title'), body: t('howWeWork.steps.fitting.body') },
+  ]}
+  timing={t('howWeWork.timing')}
+  timingShort={t('howWeWork.timingShort')}
+/>

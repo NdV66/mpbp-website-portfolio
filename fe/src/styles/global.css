@@ -1,0 +1,135 @@
+/* Self-hosted variable fonts (latin subsets are picked by the browser via unicode-range). */
+@import url('@fontsource-variable/dm-sans');
+@import url('@fontsource-variable/libre-baskerville');
+@import url('@fontsource-variable/libre-baskerville/wght-italic.css');
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+
+  /* Anchor targets stop below the sticky header, with a little air. */
+  scroll-padding-block-start: calc(var(--header-height) + var(--space-4));
+}
+
+@media (width >= 80rem) {
+  html {
+    scroll-padding-block-start: calc(var(--header-height-desktop) + var(--space-4));
+  }
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  padding: 0;
+  list-style: none;
+}
+
+/* Wrap long words instead of overflowing small screens */
+h1,
+h2,
+h3,
+h4,
+p,
+li {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Base typography. Components may restyle, but unstyled markup already matches the design. */
+h1 {
+  color: var(--color-ink);
+  font: var(--text-display-font);
+  letter-spacing: var(--text-display-letter-spacing);
+}
+
+h2 {
+  color: var(--color-ink);
+  font: var(--text-h2-font);
+  letter-spacing: var(--text-h2-letter-spacing);
+}
+
+h3 {
+  color: var(--color-ink);
+  font: var(--text-h3-font);
+  letter-spacing: var(--text-h3-letter-spacing);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* Keyboard focus. Dark sections override --focus-ring-color. */
+:root {
+  --focus-ring-color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-accent-light);
+  color: var(--color-ink);
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

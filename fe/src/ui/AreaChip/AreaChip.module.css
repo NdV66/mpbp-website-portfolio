@@ -1,0 +1,20 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 2.125rem;
+  padding-inline: var(--space-3-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+}
+
+/* Desktop: 18px side padding (Figma 25:220); phones: 14px (27:376). */
+@media (width >= 48rem) {
+  .chip {
+    padding-inline: var(--space-4-5);
+  }
+}

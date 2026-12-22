@@ -1,0 +1,118 @@
+.map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  block-size: var(--map-block-size, 15rem);
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-stone);
+}
+
+/* The drawing keeps its proportions (394 x 480) and fills the height of the panel. */
+.canvas {
+  position: relative;
+  block-size: 100%;
+  max-inline-size: 100%;
+  aspect-ratio: 394 / 480;
+  container-type: size;
+}
+
+.svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  stroke: var(--color-stone);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* Neighbouring counties: hairlines only, so our counties stay the subject. */
+.borders {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-opacity: 0.4;
+  stroke-width: 0.8;
+}
+
+.berkshire {
+  fill: var(--color-primary);
+}
+
+.oxfordshire {
+  fill: var(--color-accent-dark);
+}
+
+/* Neighbours on the map never share a fill. */
+.buckinghamshire {
+  fill: var(--color-muted);
+}
+
+.hampshire {
+  fill: var(--color-accent-dark);
+}
+
+/* Schematic course of the Thames, on top of the counties. */
+.thames {
+  fill: none;
+  stroke: var(--color-paper);
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.town {
+  fill: var(--color-paper);
+  stroke: var(--color-primary-dark);
+  stroke-width: 1.5;
+}
+
+.base {
+  fill: var(--color-paper);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+/* Names shrink with the drawing so they stay inside the shapes on small panels. */
+.county,
+.townName,
+.baseName {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.county {
+  color: var(--color-on-dark);
+  font-size: clamp(0.625rem, 3.2cqh, 0.9375rem);
+}
+
+/* Tall and narrow: its name runs along it. */
+.county[data-area='buckinghamshire'] {
+  transform: translate(-50%, -50%) rotate(72deg);
+}
+
+.townName {
+  /* Under its dot. */
+  margin-block-start: 1.1em;
+  color: var(--color-on-dark);
+  font-size: clamp(0.5625rem, 3.2cqh, 0.8125rem);
+  font-weight: 500;
+}
+
+.map .baseName {
+  /* Under its dot, clear of the county names; wraps at a large text size. */
+  max-inline-size: 10em;
+  margin-block-start: 0.9em;
+  transform: translate(-22%, 0);
+  text-align: center;
+  white-space: normal;
+  padding: 0.15em 0.6em;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-dark);
+  font-size: clamp(0.5625rem, 3.4cqh, 0.875rem);
+}

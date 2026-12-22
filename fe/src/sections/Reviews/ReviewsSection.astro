@@ -1,0 +1,37 @@
+---
+// Translates the section copy and formats the rating for <Reviews>. Static: no client script.
+import photo from '../../assets/photos/reviews-garden-doors.jpg';
+import { contact } from '../../config/contact';
+import { googleRating } from '../../config/reviews';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { responsivePhoto } from '../responsivePhoto';
+import { Reviews } from './Reviews';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+
+const image = await responsivePhoto(photo, {
+  alt: t('reviews.photoAlt'),
+  widths: [480, 800, 1200],
+  sizes: '(min-width: 64rem) 40rem, 100vw',
+});
+
+const rating = new Intl.NumberFormat(locale, { minimumFractionDigits: 1 }).format(
+  googleRating.average,
+);
+const date = new Intl.DateTimeFormat(locale, {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(googleRating.checkedOn));
+---
+
+<Reviews
+  eyebrow={t('reviews.eyebrow')}
+  title={t('reviews.title')}
+  rating={googleRating.average}
+  ratingText={t('reviews.rating', { rating })}
+  details={t('reviews.basedOn', { count: googleRating.count, date })}
+  link={{ label: t('reviews.googleLink'), href: contact.googleReviewsHref }}
+  image={image}
+/>

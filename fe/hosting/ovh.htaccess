@@ -1,0 +1,45 @@
+# Apache rules for the OVH shared hosting. Upload this file as `.htaccess` next to index.html.
+# It is NOT in fe/public on purpose: a preview served by another web server would expose it as a plain file.
+
+# Security headers (same as the Caddy block in be/README.md; the rest of the CSP is in each page).
+<IfModule mod_headers.c>
+    # 30 days; raise to a year (31536000) once HTTPS has proved stable for longer (T45c).
+    Header always set Strict-Transport-Security "max-age=2592000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Header always set X-Frame-Options "DENY"
+    Header always set Content-Security-Policy "frame-ancestors 'none'"
+
+    # Files under /_astro/ carry a content hash in their name, so they never change.
+    <If "%{REQUEST_URI} =~ m#^/_astro/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # A folder address without the final slash (/terms) gets it here, in one hop and on the bare
+    # domain. Left to Apache (mod_dir), the redirect spells out the port: https://…:443/terms/.
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteRule ^ https://mpbpgroupltd.co.uk%{REQUEST_URI}/ [R=301,L]
+
+    # HTTPS only.
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://mpbpgroupltd.co.uk%{REQUEST_URI} [R=301,L]
+
+    # One address: www goes to the bare domain.
+    RewriteCond %{HTTP_HOST} ^www\.mpbpgroupltd\.co\.uk$ [NC]
+    RewriteRule ^ https://mpbpgroupltd.co.uk%{REQUEST_URI} [R=301,L]
+
+    # The form's address stays /api/enquiry; the PHP sender lives in api/enquiry.php (be/php).
+    RewriteRule ^api/enquiry/?$ api/enquiry.php [L]
+    RewriteRule ^api/challenge/?$ api/challenge.php [L]
+</IfModule>
+
+# Unknown addresses get our own page; the status stays 404.
+ErrorDocument 404 /404.html
+
+Options -Indexes

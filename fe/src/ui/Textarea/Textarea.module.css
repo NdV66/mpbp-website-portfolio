@@ -1,0 +1,12 @@
+.textarea {
+  block-size: 7.5rem;
+  padding-block: var(--space-3-5);
+  resize: none;
+}
+
+/* Desktop: 132px tall (Figma 25:280); phones: 120px (27:432). */
+@media (width >= 48rem) {
+  .textarea {
+    block-size: 8.25rem;
+  }
+}

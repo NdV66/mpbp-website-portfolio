@@ -1,0 +1,37 @@
+---
+// Translates the hero copy and hands it to the presentational <Hero>.
+import photo from '../../assets/photos/hero-georgian-door.jpg';
+import { contact } from '../../config/contact';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { responsivePhoto } from '../responsivePhoto';
+import { Hero } from './Hero';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+
+const image = await responsivePhoto(photo, {
+  alt: t('hero.photoAlt'),
+  widths: [480, 640, 750, 899, 1200],
+  // The largest thing on the first screen, so it is kept light.
+  quality: 55,
+  sizes: '(min-width: 80rem) 37.5rem, (min-width: 48rem) 32rem, calc(100vw - 2.5rem)',
+  position: 'center 40%',
+});
+---
+
+<Hero
+  eyebrow={t('hero.eyebrow')}
+  eyebrowShort={t('hero.eyebrowShort')}
+  title={t('hero.title')}
+  lead={t('hero.lead')}
+  leadShort={t('hero.leadShort')}
+  primaryCta={{ label: t('hero.ctaPrimary'), href: '#contact' }}
+  whatsappCta={{ label: t('hero.ctaWhatsapp'), href: contact.whatsappHref }}
+  perks={[t('hero.perks.quote'), t('hero.perks.guarantee'), t('hero.perks.listed')]}
+  photoCaption={t('hero.photoCaption')}
+  image={image}
+  badge={{
+    value: t('hero.badge.value'),
+    title: t('hero.badge.title'),
+    caption: t('hero.badge.caption'),
+  }}
+/>

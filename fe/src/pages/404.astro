@@ -1,0 +1,19 @@
+---
+// Built to 404.html; the web server returns it, with status 404, for addresses that do not exist.
+import { getLocalizedPath, getTranslator, resolveLocale } from '../i18n';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { NotFound } from '../sections/NotFound';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+const home = getLocalizedPath(locale, '/');
+---
+
+<SiteLayout title={t('notFound.metaTitle', { site: t('site.name') })} noindex>
+  <NotFound
+    title={t('notFound.title')}
+    lead={t('notFound.lead')}
+    home={{ label: t('notFound.home'), href: home }}
+    contact={{ label: t('notFound.contact'), href: `${home}#contact` }}
+  />
+</SiteLayout>

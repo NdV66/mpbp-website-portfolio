@@ -1,0 +1,118 @@
+/*
+ * Phones and tablets: a row that scrolls sideways and snaps card by card, bleeding to the
+ * screen edges (cards start at the page gutter). From 80rem: five equal columns, 24px apart.
+ * Figma mobile: 28px between head, row and dots; cards 240px wide, 14px apart.
+ */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-5) + var(--space-1));
+  padding-block: var(--section-padding-y);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* The mobile design has no intro. On desktop it is 420px wide (Figma 23:161). */
+.lead {
+  --section-lead-basis: 26.25rem;
+
+  display: none;
+}
+
+.track {
+  overflow-x: auto;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* A mouse can drag the row (see useDragScroll). Snapping would fight the drag, so it pauses. */
+@media (hover: hover) and (pointer: fine) {
+  .track {
+    cursor: grab;
+  }
+}
+
+.track[data-dragging='true'] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.list {
+  display: flex;
+  gap: var(--space-3-5);
+  inline-size: max-content;
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.item {
+  flex: 0 0 15rem;
+  scroll-snap-align: start;
+}
+
+.dots {
+  display: flex;
+  gap: var(--space-1-5);
+  align-items: center;
+}
+
+.dot {
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-line);
+  transition: inline-size var(--duration-base) var(--ease-standard);
+}
+
+.dotActive {
+  inline-size: 1.25rem;
+  background-color: var(--color-primary);
+}
+
+@media (width >= 48rem) {
+  .section {
+    gap: calc(var(--space-6) + var(--space-5));
+  }
+
+  .lead {
+    display: block;
+  }
+
+  .dots {
+    margin-block-start: calc(-1 * var(--space-5));
+  }
+}
+
+@media (width >= 80rem) {
+  .track {
+    cursor: auto;
+    overflow: visible;
+    padding-inline: var(--gutter);
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-5);
+    inline-size: auto;
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .item {
+    flex: none;
+  }
+
+  .dotsRow {
+    display: none;
+  }
+}

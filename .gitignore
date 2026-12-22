@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+storybook-static/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json
+
+# PHP sender: installed by composer, built locally and uploaded (no Composer on the hosting)
+be/php/app/vendor/
+be/php/app/config.php
+be/php/app/.phpunit.cache/

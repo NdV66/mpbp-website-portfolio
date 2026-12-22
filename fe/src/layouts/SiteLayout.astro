@@ -1,0 +1,137 @@
+---
+// The whole site frame: header, main content (the slot) and footer. Every page uses it, so the
+// navigation and the footer are built once. Anchor links go through the home page path, so they
+// also work from pages other than the home page.
+import { contact } from '../config/contact';
+import { cookieSettingsAnchor, routes } from '../config/routes';
+import { getLocalizedPath, getTranslator, resolveLocale } from '../i18n';
+import { Footer } from '../ui/Footer';
+import { Header } from '../ui/Header';
+import CookieConsentSection from '../sections/Consent/CookieConsentSection.astro';
+import { StickyCtaBar } from '../ui/StickyCtaBar';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  /** Keeps the page out of search results (placeholder pages). */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+
+const home = getLocalizedPath(locale, '/');
+const on = (anchor: string) => `${home}#${anchor}`;
+const page = (path: string) => getLocalizedPath(locale, path);
+
+const navItems = [
+  { label: t('nav.windowsDoors'), href: on('windows-doors') },
+  { label: t('nav.services'), href: on('services') },
+  { label: t('nav.projects'), href: on('projects') },
+  { label: t('nav.process'), href: on('process') },
+  { label: t('nav.contact'), href: on('contact') },
+];
+
+const logo = { name: t('site.brand'), tagline: t('site.tagline'), href: home };
+
+const footerColumns = [
+  {
+    heading: t('footer.services.heading'),
+    compact: true,
+    items: [
+      { label: t('footer.services.windows'), href: on('windows-doors') },
+      { label: t('footer.services.doors'), href: on('windows-doors') },
+      { label: t('footer.services.staircases'), href: on('services') },
+      { label: t('footer.services.more'), href: on('services') },
+    ],
+  },
+  {
+    heading: t('footer.showroom.heading'),
+    items: [
+      { label: t('footer.showroom.name') },
+      { label: t('footer.showroom.town') },
+      { label: t('footer.hours.weekdays') },
+      { label: t('footer.hours.saturday') },
+    ],
+  },
+  {
+    heading: t('footer.workshop.heading'),
+    items: [
+      { label: t('footer.workshop.name') },
+      { label: t('footer.workshop.town') },
+      { label: t('footer.workshop.secondName') },
+      { label: t('footer.workshop.secondTown') },
+      { label: t('footer.hours.weekdays') },
+      { label: t('footer.hours.saturday') },
+    ],
+  },
+  {
+    heading: t('footer.contact.heading'),
+    compact: true,
+    items: [
+      {
+        label: t('footer.contact.whatsapp', { number: contact.whatsapp }),
+        href: contact.whatsappHref,
+      },
+      {
+        label: t('footer.contact.phone', { number: contact.phone }),
+        ...(contact.phoneHref ? { href: contact.phoneHref } : {}),
+      },
+      { label: contact.email, href: contact.emailHref },
+      { label: t('footer.contact.facebook'), href: contact.facebookHref, external: true },
+      { label: t('footer.contact.instagram'), href: contact.instagramHref, external: true },
+    ],
+  },
+];
+
+const legalLinks = [
+  { label: t('footer.links.privacy'), href: page(routes.privacy) },
+  { label: t('footer.links.cookies'), href: page(routes.cookies) },
+  // The consent choices will live on the cookie policy page (see T40).
+  {
+    label: t('footer.links.cookieSettings'),
+    href: `${page(routes.cookies)}#${cookieSettingsAnchor}`,
+  },
+  { label: t('footer.links.terms'), href: page(routes.terms) },
+];
+---
+
+<BaseLayout title={title} description={description} lang={locale} noindex={noindex}>
+  <slot name="head" slot="head" />
+  <Header
+    slot="header"
+    client:load
+    sticky
+    logo={logo}
+    navLabel={t('header.navLabel')}
+    items={navItems}
+    cta={{ label: t('header.cta'), href: on('contact') }}
+    menuLabel={t('header.menu')}
+    skipLink={{ label: t('a11y.skipToContent'), href: '#main' }}
+  />
+  <slot />
+  <Footer
+    slot="footer"
+    logo={logo}
+    description={t('footer.description')}
+    columns={footerColumns}
+    legal={t('footer.legal', {
+      year: new Date().getFullYear(),
+      companyNumber: contact.companyNumber,
+    })}
+    legalLinks={legalLinks}
+  />
+  <StickyCtaBar
+    slot="cta"
+    label={t('quickContact.label')}
+    whatsapp={{ label: t('quickContact.whatsapp'), href: contact.whatsappHref }}
+    call={
+      contact.phoneHref ? { label: t('quickContact.call'), href: contact.phoneHref } : undefined
+    }
+    cta={{ label: t('quickContact.cta'), href: on('contact') }}
+  />
+  <CookieConsentSection slot="consent" />
+</BaseLayout>

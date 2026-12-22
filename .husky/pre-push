@@ -1,0 +1,10 @@
+# The full e2e set runs here, on this machine, before anything is pushed: all four projects, with
+# Safari's engine (iPhone and iPad). CI runs only Chromium to save minutes.
+# Skipped when the push changes no code (docs only). Once: pnpm --filter fe exec playwright install webkit
+base=$(git merge-base HEAD origin/master 2>/dev/null || echo HEAD~1)
+if ! git diff --name-only "$base" HEAD | grep -Eq '^(fe|be|scripts)/|^\.github/|^(package\.json|pnpm-lock\.yaml)$'; then
+  echo "pre-push: no code changed, e2e skipped"
+  exit 0
+fi
+echo "pre-push: running the full e2e set (about 2 minutes; E2E_WORKERS=1 is slower but gentle)"
+npm run e2e

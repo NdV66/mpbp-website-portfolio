@@ -1,0 +1,36 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+/* Reserves its line, so the buttons do not jump when the status is filled in after loading. */
+.status {
+  min-block-size: 1.5em;
+  margin: 0;
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  inline-size: 100%;
+}
+
+.action {
+  inline-size: 100%;
+}
+
+@media (width >= 30rem) {
+  .actions {
+    flex-direction: row;
+    inline-size: auto;
+  }
+
+  .action {
+    inline-size: auto;
+  }
+}

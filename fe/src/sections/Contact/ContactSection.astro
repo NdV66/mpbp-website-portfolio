@@ -1,0 +1,105 @@
+---
+// Translates the section copy and hands it to the interactive <Contact> island.
+import { contact } from '../../config/contact';
+import { directionsHref, locations } from '../../config/locations';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { Contact } from './Contact';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getTranslator(locale);
+
+const field = (key: 'name' | 'phone' | 'email' | 'postcode') => ({
+  label: t(`contact.fields.${key}.label`),
+  placeholder: t(`contact.fields.${key}.placeholder`),
+});
+
+const serviceKeys = [
+  'windows',
+  'doors',
+  'staircases',
+  'furniture',
+  'porches',
+  'restoration',
+  'roofs',
+  'misc',
+] as const;
+---
+
+<Contact
+  client:visible
+  form={{
+    locale,
+    label: t('contact.formLabel'),
+    head: {
+      eyebrow: t('contact.eyebrow'),
+      title: t('contact.title'),
+      lead: t('contact.lead'),
+    },
+    fields: {
+      name: field('name'),
+      phone: field('phone'),
+      email: field('email'),
+      postcode: field('postcode'),
+      service: {
+        label: t('contact.fields.service.label'),
+        placeholder: t('contact.fields.service.placeholder'),
+        options: serviceKeys.map((key) => ({
+          value: key,
+          label: t(`contact.fields.service.options.${key}`),
+        })),
+      },
+      message: {
+        label: t('contact.fields.message.label'),
+        placeholder: t('contact.fields.message.placeholder'),
+      },
+      upload: {
+        label: t('contact.fields.upload.label'),
+        prompt: t('contact.fields.upload.prompt'),
+        promptShort: t('contact.fields.upload.promptShort'),
+      },
+    },
+    consent: t('contact.consent'),
+    submit: t('contact.submit'),
+    replyNote: t('contact.replyNote'),
+  }}
+  directLabel={t('contact.directLabel')}
+  direct={[
+    {
+      icon: 'whatsapp',
+      label: t('contact.direct.whatsapp'),
+      value: contact.whatsapp,
+      href: contact.whatsappHref,
+      external: true,
+    },
+    {
+      icon: 'phone',
+      label: t('contact.direct.phone'),
+      value: contact.phone,
+      ...(contact.phoneHref ? { href: contact.phoneHref } : {}),
+    },
+    {
+      icon: 'mail',
+      label: t('contact.direct.email'),
+      value: contact.email,
+      href: contact.emailHref,
+    },
+  ]}
+  find={{
+    title: t('contact.find.title'),
+    places: [
+      {
+        name: t('visit.showroom'),
+        address: locations.showroom,
+        directions: {
+          label: t('visit.directionsShowroom'),
+          href: directionsHref(locations.showroom),
+        },
+      },
+      {
+        name: t('visit.workshop'),
+        // Two addresses, one per line.
+        address: `${locations.workshop}\n${locations.workshopSecond}`,
+      },
+    ],
+  }}
+/>

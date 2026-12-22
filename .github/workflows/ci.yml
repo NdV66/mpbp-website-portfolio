@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  # Run by hand from the Actions tab: the full set, Safari's engine included.
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, unit tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm build-storybook
+
+  php:
+    name: PHP sender tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: be/php/app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          tools: composer
+      - run: composer install --no-interaction --prefer-dist
+      - run: vendor/bin/phpunit
+
+  e2e:
+    name: Playwright e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # CI runs Chromium only (desktop and Pixel): about 8 minutes. The iPhone and iPad projects
+      # (WebKit) take about 2.5 times as long on a runner, and the repository is private (2000 free
+      # minutes a month), so they are run by hand before a pull request (`pnpm e2e:safari`, about 2
+      # minutes on a laptop) or from the Actions tab ("Run workflow" runs everything).
+      - name: Projects to run
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "PROJECTS=" >> "$GITHUB_ENV"
+            echo "BROWSERS=chromium webkit" >> "$GITHUB_ENV"
+          else
+            echo "PROJECTS=--project=desktop --project=mobile" >> "$GITHUB_ENV"
+            echo "BROWSERS=chromium" >> "$GITHUB_ENV"
+          fi
+      - run: pnpm --filter fe exec playwright install --with-deps $BROWSERS
+      - run: pnpm --filter fe exec playwright test $PROJECTS
+      # Same site built with analytics on: the cookie banner, consent and the Google tag.
+      - run: pnpm --filter fe exec playwright test $PROJECTS analytics
+        env:
+          PUBLIC_GA_MEASUREMENT_ID: G-TEST123456
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: fe/playwright-report/
+          retention-days: 7

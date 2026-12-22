@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Introduction" />
+
+# MPBP component library
+
+Reusable UI for the MPBP Bespoke Joinery site. Everything lives in `fe/src/ui` and is imported through
+the alias: `import { Button, Section } from '@ui';`. Page sections in `fe/src/sections` compose these
+components and never restyle them.
+
+## Rules every component follows
+
+1. **No user-facing text inside a component.** Labels, captions and accessible names come in as props.
+   The page or section translates them with `getTranslator()` (Astro) or `useTranslations()` (React islands)
+   from `fe/src/i18n`. Never concatenate sentences: use `{param}` placeholders and plural forms.
+2. **Tokens, not values.** Colors, spacing, type, radii, shadows and breakpoints are CSS custom properties
+   generated from `fe/src/styles/tokens`. Stylelint rejects hex colors and pixel sizes in CSS Modules.
+   See the _Foundations_ pages for the full list.
+3. **Mobile first.** Base styles are for phones. Wider layouts use range media queries such as
+   `@media (width >= 48rem)`. Check 320, 375, 768, 1024 and 1440 px (the viewport toolbar has presets).
+4. **Accessible by default.** Semantic HTML, visible focus (`:focus-visible`), WCAG AA contrast, decorative
+   icons hidden from assistive technology, required `alt` on real photos. The _Accessibility_ panel runs axe on every story.
+5. **Heading levels are props.** Pages own the `h1`; cards and section heads default to `h2` or `h3` so the
+   outline stays valid wherever they are placed.
+6. **`className` and rest props are forwarded**, so callers can add layout classes, `data-*` and `aria-*`.
+
+## Static or interactive
+
+Components render on the server with no JavaScript. Only interactive ones need hydration in Astro:
+`Header` (mobile menu), `FilterChips`, `FileUpload` and anything that holds state. Hydrate them with
+`client:load` (above the fold) or `client:visible`. Pass hydrated islands to a React component as
+`children`, never as a prop.
+
+## Adding a component
+
+Use the `new-component` skill, or create `fe/src/ui/<Name>/` with:
+
+- `<Name>.tsx`: the component, typed props, a doc comment with the Figma node
+- `<Name>.module.css`: styles on tokens only
+- `<Name>.test.tsx`: Vitest and Testing Library, behaviour and accessibility
+- `<Name>.stories.tsx`: stories for every state, including long text and error states
+- `index.ts`: public exports
+
+Then add `export * from './<Name>';` to `fe/src/ui/index.ts`. A test (`library.test.ts`) fails if a folder is
+missing a file or is not exported from the barrel.
+
+## Catalogue
+
+- **Layout:** `Container`, `Section`, `Stack`, `Header`, `Nav`, `Footer`
+- **Content:** `SectionHead`, `Photo`, `Logo`, `Icon`, `TrustItem`, `AreaChip`, `StepCard`, `ServiceCard`,
+  `ProjectCard`, `ReviewCard`
+- **Actions:** `Button`, `TextLink`, `FilterChips`
+- **Forms:** `Field`, `Input`, `Textarea`, `Select`, `FileUpload`, `Checkbox`
+
+Design source: Figma file `uy6AR3mjuKzK1HY5n36eBf`. Each story notes its Figma node id.

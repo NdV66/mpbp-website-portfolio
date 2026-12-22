@@ -1,0 +1,88 @@
+/*
+ * Paper background. Steps stack until 64rem, then sit in three equal columns, 24px apart.
+ * Figma mobile: 16px between blocks (the head adds 12px below itself); desktop: 56px.
+ */
+.section {
+  padding-block: var(--section-padding-y);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.head {
+  padding-block-end: var(--space-3);
+}
+
+/* The mobile design has no intro. On desktop it is 420px wide (Figma 24:114). */
+.lead {
+  --section-lead-basis: 26.25rem;
+
+  display: none;
+}
+
+.steps {
+  display: grid;
+
+  /* One column that may shrink below its content, so a large text size wraps instead of overflowing. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Equal-height cards in a row: the card fills its list item. */
+.step {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.card {
+  flex: 1;
+}
+
+/* Two lengths of the timing note: show one, hide the other from everyone (display: none). */
+.wide {
+  display: none;
+}
+
+@media (width >= 48rem) {
+  .inner {
+    gap: calc(var(--space-6) + var(--space-5));
+  }
+
+  .head {
+    padding-block-end: 0;
+  }
+
+  .lead {
+    display: block;
+  }
+
+  .steps {
+    gap: var(--space-5);
+  }
+
+  .wide {
+    display: inline;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  .note {
+    align-self: flex-start;
+  }
+}
+
+@media (width >= 64rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

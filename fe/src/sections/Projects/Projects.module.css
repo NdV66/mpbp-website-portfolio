@@ -1,0 +1,97 @@
+/*
+ * Cream band. One column on phones (cards 24px apart), two columns from 48rem, three from 64rem,
+ * 24px apart and 48px between rows. On phones only the first three cards show until
+ * "Show more" is pressed (Figma 27:300).
+ */
+.section {
+  padding-block: var(--section-padding-y);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Phones: 24px between heading and filters (Figma 27:304); the chip row runs to the screen edges. */
+.head {
+  --chips-bleed: var(--gutter);
+  --section-head-row-gap: var(--space-5);
+}
+
+/* The introduction sits between the heading row and the grid. */
+.lead {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+/* Read out by screen readers when a filter changes the number of projects. */
+.count {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-inline-size: 0;
+}
+
+.phoneHidden {
+  display: none;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+}
+
+.moreButton {
+  inline-size: 100%;
+}
+
+@media (width >= 48rem) {
+  .inner {
+    gap: var(--space-7);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-5);
+  }
+
+  .phoneHidden {
+    display: block;
+  }
+
+  .moreOnPhoneOnly {
+    display: none;
+  }
+
+  .moreButton {
+    inline-size: auto;
+  }
+}
+
+@media (width >= 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+coverage
+playwright-report
+storybook-static
+test-results
+pnpm-lock.yaml
+be/php/app/vendor
+be/php/app/composer.lock

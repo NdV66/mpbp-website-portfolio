@@ -1,0 +1,75 @@
+/* Phones: 16px padding, 44px icon circle, 14px gap, sans-serif value. Figma 27:443. */
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.inner {
+  display: flex;
+  gap: var(--space-3-5);
+  align-items: center;
+  padding: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-stone);
+  color: var(--color-primary);
+}
+
+/* The WhatsApp icon keeps its brand green (Figma 25:298). */
+.whatsapp {
+  color: var(--color-whatsapp);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.label {
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.value {
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.link:hover .value {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Desktop: 20px padding, 48px circle, 16px gap, serif value. Figma 25:296. */
+@media (width >= 48rem) {
+  .inner {
+    gap: var(--space-4);
+    padding: var(--space-4-75);
+  }
+
+  .badge {
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+
+  .value {
+    font: var(--text-title-serif-font);
+    letter-spacing: var(--text-title-serif-letter-spacing);
+  }
+}

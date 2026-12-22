@@ -1,0 +1,59 @@
+.pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.figure {
+  position: relative;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.label {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  max-inline-size: calc(100% - 2 * var(--space-3));
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-3xl);
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-dark);
+  font: var(--text-caption-font);
+  letter-spacing: var(--text-caption-letter-spacing);
+}
+
+/* Brick, so that the finished work stands out. */
+.labelAfter {
+  background-color: var(--color-accent-dark);
+}
+
+/* A round badge over the gap between the photos. */
+.arrow {
+  --arrow-size: 2.5rem;
+
+  position: absolute;
+  inset-block-start: calc(50% - var(--arrow-size) / 2);
+  inset-inline-start: calc(50% - var(--arrow-size) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--arrow-size);
+  block-size: var(--arrow-size);
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-line);
+  color: var(--color-accent);
+}
+
+/* Lies over both photos, so that the whole pair is the button. */
+.enlarge {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background-color: transparent;
+  cursor: zoom-in;
+}

@@ -1,0 +1,189 @@
+/*
+ * Dark band (primary-dark, like the footer). Phones: photo, then copy, 24px apart, one place per
+ * row. From 64rem: photo left, copy right, 96px apart, the two places side by side.
+ * The photo is 335x280 on the mobile frame and 560x600 on the desktop frame.
+ */
+.section {
+  --focus-ring-color: var(--color-on-dark);
+  --workshop-photo-ratio: 335 / 280;
+
+  padding-block: var(--section-padding-y);
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-dark);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.media {
+  min-inline-size: 0;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-accent-light);
+  font: var(--text-eyebrow-font);
+  letter-spacing: var(--text-eyebrow-letter-spacing);
+  text-transform: var(--text-eyebrow-transform);
+}
+
+/* Mobile: 12px between eyebrow, heading and lead (they are one block in the design). */
+.title {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  color: var(--color-on-dark);
+  font: var(--text-h2-font);
+  letter-spacing: var(--text-h2-letter-spacing);
+}
+
+.lead {
+  margin: calc(-1 * var(--space-3)) 0 0;
+  color: var(--color-on-dark-muted);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+.locations {
+  display: grid;
+  gap: var(--space-5);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The brick rule on the left of each place. */
+.location {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-inline-size: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-accent);
+  overflow-wrap: break-word;
+}
+
+.locationName {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--color-accent-light);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+}
+
+/* The pin appears on the desktop design only. */
+.pin {
+  display: none;
+}
+
+.address {
+  margin: 0;
+
+  /* An address may hold several lines, one per place. */
+  white-space: pre-line;
+  color: var(--color-on-dark);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+.hours {
+  margin: 0;
+  text-wrap: balance;
+  color: var(--color-on-dark-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+/* The button and the directions link: stacked on phones, one row from 48rem, wrapping if long. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  inline-size: 100%;
+}
+
+.cta {
+  inline-size: 100%;
+}
+
+@media (width >= 48rem) {
+  .title {
+    margin-block-start: 0;
+  }
+
+  .lead {
+    margin-block-start: 0;
+    font: var(--text-body-l-font);
+    letter-spacing: var(--text-body-l-letter-spacing);
+  }
+
+  .locations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    padding-block: var(--space-3);
+  }
+
+  .location {
+    gap: var(--space-2);
+    padding-block: var(--space-1);
+    padding-inline-start: var(--space-4-75);
+  }
+
+  .locationName {
+    color: var(--color-on-dark);
+  }
+
+  .pin {
+    display: block;
+    color: var(--color-accent-light);
+  }
+
+  .actions {
+    flex-flow: row wrap;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .cta {
+    inline-size: auto;
+  }
+}
+
+@media (width >= 64rem) {
+  .section {
+    --workshop-photo-ratio: 14 / 15;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 8fr);
+    gap: calc(var(--space-8) + var(--space-6));
+    align-items: center;
+  }
+
+  .copy {
+    gap: var(--space-5);
+  }
+}
+
+/* The design's 560px photo column. */
+@media (width >= 80rem) {
+  .row {
+    grid-template-columns: 35rem minmax(0, 1fr);
+  }
+}
+
+/* The link is a TextLink (navy by default): light on the dark band. */
+.actions .directions {
+  color: var(--color-accent-light);
+}

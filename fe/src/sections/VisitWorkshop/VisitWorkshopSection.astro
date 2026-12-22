@@ -1,0 +1,59 @@
+---
+// Translates the section copy and hands it to the presentational <VisitWorkshop>.
+import photo from '../../assets/photos/workshop-window-frame.jpg';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { directionsHref, locations } from '../../config/locations';
+import { responsivePhoto } from '../responsivePhoto';
+import { VisitWorkshop } from './VisitWorkshop';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+
+const image = await responsivePhoto(photo, {
+  alt: t('visit.photoAlt'),
+  widths: [640, 1000, 1599],
+  // Wider than the frame: the landscape photo is cropped at the sides.
+  sizes: '(min-width: 64rem) 67rem, 150vw',
+  position: '38% center',
+});
+
+const hours = t('visit.hours', {
+  weekdays: t('footer.hours.weekdays'),
+  saturday: t('footer.hours.saturday'),
+});
+---
+
+<VisitWorkshop
+  eyebrow={t('visit.eyebrow')}
+  title={t('visit.title')}
+  lead={t('visit.lead')}
+  photoCaption={t('visit.photoCaption')}
+  image={image}
+  locationsLabel={t('visit.locationsLabel')}
+  locations={[
+    {
+      name: t('visit.showroom'),
+      address: t('visit.address', {
+        name: t('footer.showroom.name'),
+        town: t('footer.showroom.town'),
+      }),
+      hours,
+    },
+    {
+      name: t('visit.workshop'),
+      // Two addresses, one per line.
+      address: [
+        t('visit.address', { name: t('footer.workshop.name'), town: t('footer.workshop.town') }),
+        t('visit.address', {
+          name: t('footer.workshop.secondName'),
+          town: t('footer.workshop.secondTown'),
+        }),
+      ].join('\n'),
+      hours,
+    },
+  ]}
+  cta={{ label: t('visit.cta'), href: '#contact' }}
+  directions={{
+    label: t('visit.directionsShowroom'),
+    href: directionsHref(locations.showroom),
+  }}
+/>

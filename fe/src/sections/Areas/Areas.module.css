@@ -1,0 +1,122 @@
+/*
+ * Paper band. Phones: copy, chips (two per row) and a 360px map, 24px apart. From 64rem: copy left,
+ * a 480px map right, 96px apart (the design's 580px map column from 80rem).
+ */
+.section {
+  --map-block-size: 22.5rem;
+
+  padding-block: var(--section-padding-y);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
+
+  /* The county chips choose their columns by the width of this column, not of the window. */
+  container-type: inline-size;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-accent-text);
+  font: var(--text-eyebrow-font);
+  letter-spacing: var(--text-eyebrow-letter-spacing);
+  text-transform: var(--text-eyebrow-transform);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-ink);
+  font: var(--text-h2-font);
+  letter-spacing: var(--text-h2-letter-spacing);
+
+  /* A long county name must not push the page sideways at a large text size. */
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-body-font);
+  letter-spacing: var(--text-body-letter-spacing);
+}
+
+/*
+ * Two chips per row, in equal columns while the names allow it; a column grows for a long name.
+ * One per row only when the copy is too narrow for two (large text).
+ */
+.counties {
+  display: grid;
+  gap: var(--space-2-5);
+
+  /* Short names must not turn into long empty bars on a wide column. */
+  max-inline-size: 28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.county {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.chip {
+  inline-size: 100%;
+}
+
+@container (width >= 17.5rem) {
+  .counties {
+    grid-template-columns: repeat(2, minmax(max-content, 1fr));
+  }
+}
+
+@media (width >= 48rem) {
+  .counties {
+    gap: var(--space-3);
+    padding-block-start: var(--space-2);
+  }
+
+  .head {
+    gap: var(--space-5);
+  }
+
+  .lead {
+    font: var(--text-body-l-font);
+    letter-spacing: var(--text-body-l-letter-spacing);
+  }
+}
+
+@media (width >= 64rem) {
+  .section {
+    --map-block-size: 30rem;
+  }
+
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--space-8) + var(--space-6));
+    align-items: center;
+  }
+}
+
+/* The design's 580px map column. */
+@media (width >= 80rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 36.25rem;
+  }
+}

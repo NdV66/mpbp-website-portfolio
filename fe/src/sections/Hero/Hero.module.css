@@ -1,0 +1,225 @@
+/*
+ * Mobile: one column (copy, then photo). From 64rem: copy and photo side by side.
+ * Figma: 20px gaps on mobile, 28px in the desktop copy column, 72px between the columns.
+ */
+.hero {
+  /* Photo 335x360 on the mobile frame, 600x640 on the desktop frame. */
+  --hero-photo-ratio: 335 / 360;
+
+  padding-block: var(--space-6) calc(var(--space-6) + var(--space-2));
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4-75);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4-75);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.eyebrow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin: 0;
+  color: var(--color-accent-text);
+  font: var(--text-eyebrow-font);
+  letter-spacing: var(--text-eyebrow-letter-spacing);
+  text-transform: var(--text-eyebrow-transform);
+}
+
+/* The short rule before the eyebrow exists on the desktop design only. */
+.rule {
+  display: none;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 0.125rem;
+  background-color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-primary);
+  font: var(--text-display-font);
+  letter-spacing: var(--text-display-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-inline-size: 31.25rem;
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--text-body-l-font);
+  letter-spacing: var(--text-body-l-letter-spacing);
+}
+
+/* Two lengths of the same copy: show one, hide the other from everyone (display: none). */
+.wide {
+  display: none;
+}
+
+.ctas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  align-self: stretch;
+  padding-block-start: var(--space-1);
+}
+
+.cta {
+  inline-size: 100%;
+}
+
+.perks {
+  display: none;
+  gap: var(--space-4-75);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perk {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.perkIcon {
+  color: var(--color-accent);
+}
+
+.media {
+  position: relative;
+  min-inline-size: 0;
+}
+
+/* Floating "30+" badge: not in the mobile design. */
+.badge {
+  position: absolute;
+  inset-block-start: 70%;
+  inset-inline-start: calc(-1 * var(--space-7) + var(--space-2));
+  display: none;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4-5) var(--space-5) var(--space-4-5) var(--space-4-75);
+  border-radius: var(--radius-badge);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-badge);
+  white-space: nowrap;
+}
+
+.badgeValue {
+  color: var(--color-accent);
+  font: var(--text-stat-font);
+  letter-spacing: var(--text-stat-letter-spacing);
+}
+
+.badgeText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.badgeTitle {
+  color: var(--color-ink);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+}
+
+.badgeCaption {
+  color: var(--color-muted);
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+/*
+ * Tablet: one centred column. A photo as wide as the page would be taller than the screen, so the
+ * copy, the buttons and the photo share one narrower width in the middle of the page.
+ */
+@media (width >= 48rem) and (width < 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 32rem);
+    justify-content: center;
+  }
+
+  .copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+}
+
+@media (width >= 64rem) {
+  .hero {
+    --hero-photo-ratio: 15 / 16;
+
+    /* Figma: 72px above, 96px below. */
+    padding-block: calc(var(--space-8) + var(--space-2)) var(--space-9);
+  }
+
+  .layout {
+    /* Narrow desktops: a wider copy column keeps the big title to three lines. */
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .copy {
+    gap: calc(var(--space-5) + var(--space-1));
+  }
+
+  .rule {
+    display: block;
+  }
+
+  .wide {
+    display: inline;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  .ctas {
+    flex-flow: row wrap;
+    gap: var(--space-3-5);
+    align-items: flex-start;
+    align-self: flex-start;
+    padding-block-start: var(--space-2);
+  }
+
+  .cta {
+    inline-size: auto;
+    white-space: nowrap;
+  }
+
+  .perks {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: flex;
+  }
+}
+
+/* The design's 600px photo column: wide enough only from 80rem. */
+@media (width >= 80rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 37.5rem;
+    gap: calc(var(--space-7) + var(--space-5));
+  }
+}

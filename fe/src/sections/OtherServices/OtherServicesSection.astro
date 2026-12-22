@@ -1,0 +1,51 @@
+---
+// Translates the section copy and hands it to the interactive <OtherServices> island.
+import porches from '../../assets/photos/service-timber-porch.jpg';
+import restoration from '../../assets/photos/service-restoration-door.jpg';
+import roofs from '../../assets/photos/service-tiled-roof.jpg';
+import staircases from '../../assets/photos/service-staircase.jpg';
+import wardrobes from '../../assets/photos/service-bookcase.jpg';
+import { getTranslator, resolveLocale } from '../../i18n';
+import { responsivePhoto } from '../responsivePhoto';
+import { OtherServices } from './OtherServices';
+
+const t = getTranslator(resolveLocale(Astro.currentLocale));
+
+const photos = {
+  staircases: { source: staircases, position: 'center' },
+  wardrobes: { source: wardrobes, position: 'center' },
+  porches: { source: porches, position: 'center' },
+  restoration: { source: restoration, position: 'center' },
+  roofs: { source: roofs, position: 'center' },
+};
+
+const item = async (key: keyof typeof photos) => ({
+  title: t(`otherServices.items.${key}.title`),
+  description: t(`otherServices.items.${key}.description`),
+  photoCaption: t(`otherServices.items.${key}.photoCaption`),
+  image: await responsivePhoto(photos[key].source, {
+    alt: t(`otherServices.items.${key}.photoAlt`),
+    widths: [320, 500, 720, 960],
+    quality: 58,
+    // A landscape photo in these tall frames is cropped at the sides, so it must be wider.
+    sizes:
+      photos[key].source.width > photos[key].source.height
+        ? '28rem'
+        : '(min-width: 80rem) 14.5rem, 17.5rem',
+    position: photos[key].position,
+  }),
+});
+
+const services = await Promise.all(
+  (['staircases', 'wardrobes', 'porches', 'restoration', 'roofs'] as const).map(item),
+);
+---
+
+<OtherServices
+  client:visible
+  eyebrow={t('otherServices.eyebrow')}
+  title={t('otherServices.title')}
+  lead={t('otherServices.lead')}
+  carouselLabel={t('otherServices.carouselLabel')}
+  services={services}
+/>

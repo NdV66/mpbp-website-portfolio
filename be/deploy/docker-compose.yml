@@ -1,0 +1,46 @@
+# Example for a Docker host, next to Dockerfile, server.cjs and .env.
+# No `ports:`: only the reverse proxy reaches it, over the internal `web` network.
+services:
+  mpbp-api:
+    build: .
+    container_name: mpbp-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CLAMD_HOST: mpbp-clamav
+    networks: [web]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    # Two largest uploads at once measured about 340 MB; leave room above that.
+    mem_limit: 640m
+    pids_limit: 64
+    # Keep a flood of requests from filling the disk with log lines.
+    logging:
+      driver: json-file
+      options: { max-size: 1m, max-file: '3' }
+
+  # Virus scanner for the attachments. Files are sent to it over the internal network and are not
+  # kept. It downloads signature updates by itself. No `ports:` here either.
+  mpbp-clamav:
+    image: clamav/clamav:1.4
+    container_name: mpbp-clamav
+    restart: unless-stopped
+    networks: [web]
+    volumes:
+      # Signatures survive a restart, so they are not downloaded again.
+      - clamav-db:/var/lib/clamav
+    security_opt: ['no-new-privileges:true']
+    # About 1.3 GB at rest, up to twice that while new signatures are loaded.
+    mem_limit: 3g
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options: { max-size: 1m, max-file: '3' }
+
+volumes:
+  clamav-db:
+
+networks:
+  web:
+    external: true

@@ -1,0 +1,51 @@
+.logo {
+  display: inline-flex;
+  gap: var(--space-3);
+  align-items: center;
+  text-decoration: none;
+}
+
+.mark {
+  flex-shrink: 0;
+  inline-size: 1.875rem;
+  block-size: 2.5625rem;
+}
+
+.threshold {
+  fill: var(--color-accent);
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+.name {
+  font: var(--text-logo-name-font);
+  letter-spacing: var(--text-logo-name-letter-spacing);
+}
+
+.tagline {
+  font: var(--text-logo-tagline-font);
+  letter-spacing: var(--text-logo-tagline-letter-spacing);
+}
+
+/* Light backgrounds */
+.light {
+  color: var(--color-primary);
+}
+
+.light .tagline {
+  color: var(--color-accent);
+}
+
+/* Navy backgrounds */
+.dark {
+  color: var(--color-on-dark);
+}
+
+.dark .tagline {
+  color: var(--color-accent-light);
+}

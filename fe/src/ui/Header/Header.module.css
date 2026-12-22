@@ -1,0 +1,117 @@
+.header {
+  position: relative;
+  border-block-end: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.sticky {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-header);
+}
+
+.skipLink {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-skip-link);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-dark);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-3);
+}
+
+.actions {
+  display: flex;
+
+  /* At a large text size the button and the menu wrap instead of leaving the screen. */
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: flex-end;
+  min-inline-size: 0;
+}
+
+/* 44px square touch target around the 22px icon (Figma 26:184). */
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-stone);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.desktopNav,
+.desktopCta {
+  display: none;
+}
+
+.panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+
+  /* Viewport minus the 68px mobile header, so a long menu scrolls inside itself. */
+  max-block-size: calc(100dvh - 4.25rem);
+  overflow-y: auto;
+  border-block-end: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-4) var(--space-6);
+}
+
+@media (width >= 80rem) {
+  .bar {
+    padding-block: calc(var(--space-4) + var(--space-1-5));
+  }
+
+  .actions {
+    /* Figma: 28px between the language switch and the button. */
+    gap: calc(var(--space-5) + var(--space-1));
+  }
+
+  .desktopNav {
+    display: block;
+  }
+
+  .desktopCta {
+    display: inline-flex;
+  }
+
+  .menuButton,
+  .panel {
+    display: none;
+  }
+}

@@ -1,0 +1,34 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-inline-size: 0;
+}
+
+.label {
+  color: var(--color-ink);
+  font: var(--text-label-font);
+  letter-spacing: var(--text-label-letter-spacing);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font: var(--text-small-font);
+  letter-spacing: var(--text-small-letter-spacing);
+}
+
+.hint {
+  color: var(--color-muted);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+/* Desktop: 8px between label and control (Figma 25:255); phones: 6px (27:408). */
+@media (width >= 48rem) {
+  .field {
+    gap: var(--space-2);
+  }
+}

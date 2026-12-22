@@ -1,0 +1,25 @@
+.wrapper {
+  position: relative;
+  display: block;
+}
+
+.select {
+  padding-inline-end: var(--space-7);
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+/* Placeholder option selected: look like a placeholder. */
+.select:has(option[value='']:checked) {
+  color: var(--color-muted);
+}
+
+.chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-4);
+  color: var(--color-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
